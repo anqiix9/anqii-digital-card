@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ANQII Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -16,9 +17,10 @@ body{
 }
 .wrap{max-width:480px;margin:35px auto}
 .card{
- background:rgba(255,255,255,.85);
+ background:rgba(255,255,255,.88);
  border:1px solid white;border-radius:25px;
- padding:28px;box-shadow:0 12px 40px #d5aab522;
+ padding:28px;
+ box-shadow:0 12px 40px #d5aab522;
 }
 h1{text-align:center;letter-spacing:5px;font-family:Georgia}
 h2{font-size:18px}
@@ -36,11 +38,27 @@ button{
  margin-top:16px;
 }
 button:hover{background:#ddb1c2}
+button:disabled{opacity:.6;cursor:wait}
 .hidden{display:none}
-.status{text-align:center;font-size:13px;margin-top:14px}
+.status{text-align:center;font-size:13px;margin-top:14px;word-break:break-word}
 .section{margin-top:24px;padding-top:15px;border-top:1px solid #f3e3e9}
+.avatar-box{text-align:center;margin:15px 0}
+.avatar-preview{
+ width:115px;height:115px;border-radius:50%;
+ object-fit:cover;background:#f8e4eb;
+ border:4px solid white;
+ box-shadow:0 5px 20px #d5aab533;
+}
+.upload-label{
+ display:inline-block;padding:13px 22px;
+ background:#f8e9ee;border-radius:12px;
+ color:#926d7b;font-size:13px;cursor:pointer;
+ margin-top:12px;
+}
+.hint{font-size:11px;color:#bd99a6;margin-top:8px}
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -49,13 +67,29 @@ button:hover{background:#ddb1c2}
 <p>ADMINISTRATOR ACCESS ♡</p>
 <label>Admin Password</label>
 <input type="password" id="password" placeholder="Enter your password">
-<button onclick="login()">LOGIN</button>
+<button id="loginBtn" onclick="login()">LOGIN</button>
 <div class="status" id="loginStatus"></div>
 </div>
 
 <div class="card hidden" id="dashboard">
 <h1>ANQII</h1>
 <p>WELCOME TO YOUR DASHBOARD ♡</p>
+
+<div class="section">
+<h2>Profile Photo</h2>
+<div class="avatar-box">
+<img id="avatarPreview" class="avatar-preview" alt="Avatar preview">
+<br>
+<label class="upload-label" for="avatarFile">
+UPLOAD PHOTO ♡
+</label>
+<input type="file" id="avatarFile"
+ accept="image/jpeg,image/png,image/webp"
+ style="display:none" onchange="uploadAvatar(event)">
+<div class="hint">JPG · PNG · WEBP · Maximum 5MB</div>
+<div class="status" id="uploadStatus"></div>
+</div>
+</div>
 
 <div class="section">
 <h2>Personal Information</h2>
@@ -65,8 +99,6 @@ button:hover{background:#ddb1c2}
 <input id="subtitle">
 <label>Description</label>
 <input id="description">
-<label>Avatar Image URL</label>
-<input id="avatar_url" placeholder="https://...">
 </div>
 
 <div class="section">
@@ -85,7 +117,7 @@ button:hover{background:#ddb1c2}
 <input id="link2_url" placeholder="https://...">
 </div>
 
-<button onclick="saveData()">SAVE CHANGES ♡</button>
+<button id="saveBtn" onclick="saveData()">SAVE CHANGES ♡</button>
 <button onclick="logout()" style="background:#f7e9ee">LOG OUT</button>
 <div class="status" id="saveStatus"></div>
 </div>
@@ -100,6 +132,7 @@ const SUPABASE_KEY =
 'sb_publishable_m23_3tf-X4RLAdBCvBwrig_pNnj6S80';
 
 const ADMIN_EMAIL = 'annqilee24@gmail.com';
+const BUCKET = 'anqii-avatars';
 
 const db = window.supabase.createClient(
  SUPABASE_URL,
@@ -107,39 +140,56 @@ const db = window.supabase.createClient(
 );
 
 const fields = [
-'display_name','subtitle','description','avatar_url',
-'link1_title','link1_url','link2_title','link2_url'
+'display_name','subtitle','description',
+'link1_title','link1_url',
+'link2_title','link2_url'
 ];
+
+let currentAvatar = '';
+
+function show(id){
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function hide(id){
+ document.getElementById(id).classList.add('hidden');
+}
 
 async function login(){
  const password = document.getElementById('password').value;
  const status = document.getElementById('loginStatus');
+ const btn = document.getElementById('loginBtn');
 
  if(!password){
   status.textContent='Please enter your password.';
   return;
  }
 
+ btn.disabled=true;
  status.textContent='Logging in...';
 
- const {error} = await db.auth.signInWithPassword({
-  email:ADMIN_EMAIL,
-  password:password
- });
+ try{
+  const {error}=await db.auth.signInWithPassword({
+   email:ADMIN_EMAIL,
+   password:password
+  });
 
- if(error){
-  status.textContent='Login failed. Please check your password.';
-  return;
+  if(error) throw error;
+
+  await showDashboard();
+
+ }catch(error){
+  status.textContent='Login failed: '+error.message;
+ }finally{
+  btn.disabled=false;
  }
-
- await showDashboard();
 }
 
 async function showDashboard(){
- document.getElementById('login').classList.add('hidden');
- document.getElementById('dashboard').classList.remove('hidden');
+ hide('login');
+ show('dashboard');
 
- const {data,error} = await db
+ const {data,error}=await db
   .from('card_settings')
   .select('*')
   .eq('id',1)
@@ -147,17 +197,84 @@ async function showDashboard(){
 
  if(error){
   document.getElementById('saveStatus').textContent=
-   'Unable to load data: '+error.message;
+  'Unable to load data: '+error.message;
   return;
  }
 
  fields.forEach(field=>{
   document.getElementById(field).value=data[field] || '';
  });
+
+ currentAvatar=data.avatar_url || '';
+
+ if(currentAvatar){
+  document.getElementById('avatarPreview').src=currentAvatar;
+ }
+}
+
+async function uploadAvatar(event){
+ const file=event.target.files[0];
+ const status=document.getElementById('uploadStatus');
+
+ if(!file)return;
+
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+  status.textContent='Only JPG, PNG and WEBP are allowed.';
+  event.target.value='';
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  status.textContent='Image must be smaller than 5MB.';
+  event.target.value='';
+  return;
+ }
+
+ const {data:{user}}=await db.auth.getUser();
+
+ if(!user){
+  status.textContent='Please login again.';
+  return;
+ }
+
+ const extension={
+  'image/jpeg':'jpg',
+  'image/png':'png',
+  'image/webp':'webp'
+ }[file.type];
+
+ const filePath='avatar-'+Date.now()+'.'+extension;
+
+ status.textContent='Uploading image...';
+
+ try{
+  const {error}=await db.storage
+   .from(BUCKET)
+   .upload(filePath,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(error)throw error;
+
+  const {data}=db.storage
+   .from(BUCKET)
+   .getPublicUrl(filePath);
+
+  currentAvatar=data.publicUrl;
+
+  document.getElementById('avatarPreview').src=currentAvatar;
+
+  status.textContent='Upload successful! Remember to save changes ♡';
+
+ }catch(error){
+  status.textContent='Upload failed: '+error.message;
+ }
 }
 
 async function saveData(){
  const status=document.getElementById('saveStatus');
+ const btn=document.getElementById('saveBtn');
 
  const {data:{user}}=await db.auth.getUser();
 
@@ -166,7 +283,7 @@ async function saveData(){
   return;
  }
 
- const updates={};
+ const updates={avatar_url:currentAvatar};
 
  fields.forEach(field=>{
   updates[field]=document.getElementById(field).value.trim();
@@ -174,19 +291,24 @@ async function saveData(){
 
  updates.updated_at=new Date().toISOString();
 
+ btn.disabled=true;
  status.textContent='Saving...';
 
- const {error}=await db
-  .from('card_settings')
-  .update(updates)
-  .eq('id',1);
+ try{
+  const {error}=await db
+   .from('card_settings')
+   .update(updates)
+   .eq('id',1);
 
- if(error){
+  if(error)throw error;
+
+  status.textContent='All changes saved successfully! ♡';
+
+ }catch(error){
   status.textContent='Save failed: '+error.message;
-  return;
+ }finally{
+  btn.disabled=false;
  }
-
- status.textContent='Saved successfully! ♡';
 }
 
 async function logout(){
@@ -206,4 +328,3 @@ checkSession();
 </script>
 </body>
 </html>
-
