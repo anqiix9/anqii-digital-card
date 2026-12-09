@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,144 +9,111 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:25px 16px;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:#fff5fa;
+  color:#493644;
 }
 
-body {
-  margin: 0;
-  padding: 25px 16px;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: #fff5fa;
-  color: #493644;
+.container{max-width:650px;margin:auto}
+
+.header{text-align:center;margin-bottom:28px}
+.header h1{color:#c66b99;letter-spacing:3px}
+.header p{font-size:13px;color:#997b8d}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:20px;
+  box-shadow:0 5px 25px #eacbdc55;
 }
 
-.container {
-  max-width: 650px;
-  margin: auto;
+h2{font-size:18px;color:#bb6791;margin-top:0}
+h3{font-size:14px;color:#bd7799;margin-top:22px}
+
+label{
+  display:block;
+  margin:16px 0 7px;
+  font-size:13px;
+  font-weight:bold;
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 28px;
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #ead5e1;
+  border-radius:10px;
+  outline:none;
+  font-size:14px;
+  background:#fffafd;
+  color:#493644;
 }
 
-.header h1 {
-  color: #c66b99;
-  letter-spacing: 2px;
+input:focus,textarea:focus{border-color:#ce83a9}
+textarea{min-height:85px;resize:vertical}
+
+button{
+  border:0;
+  padding:14px;
+  border-radius:12px;
+  background:#cc83a8;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  margin-top:18px;
+  font-size:14px;
 }
 
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 25px #eacbdc55;
+button:disabled{opacity:.55;cursor:not-allowed}
+.logout{background:#8d7182}
+
+#dashboard{display:none}
+#loginPanel{max-width:430px;margin:60px auto}
+
+.avatar{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  margin:15px auto;
+  background:#f9e5ef;
 }
 
-h2 {
-  font-size: 18px;
-  margin-top: 0;
-  color: #bb6791;
+.hint{
+  font-size:12px;
+  color:#997b8d;
+  line-height:1.6;
 }
 
-label {
-  display: block;
-  margin: 17px 0 7px;
-  font-size: 13px;
-  font-weight: bold;
+.business-item{
+  border:1px solid #f0dce7;
+  padding:15px;
+  border-radius:13px;
+  margin-top:15px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ead5e1;
-  border-radius: 10px;
-  outline: none;
-  font-size: 14px;
-  background: #fffafd;
-  color: #493644;
+.business-item h3{margin-top:0}
+
+#message{
+  margin-top:15px;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  display:none;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
-input:focus, textarea:focus {
-  border-color: #ce83a9;
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-button {
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  background: #cc83a8;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  width: 100%;
-  margin-top: 18px;
-  font-size: 14px;
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
-.logout {
-  background: #8d7182;
-}
-
-#dashboard {
-  display: none;
-}
-
-#message {
-  margin-top: 15px;
-  padding: 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  display: none;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.success {
-  display: block !important;
-  background: #e8f8ee;
-  color: #287b4a;
-}
-
-.error {
-  display: block !important;
-  background: #fff0f0;
-  color: #bb4444;
-}
-
-.avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  margin: 15px auto;
-  background: #f9e5ef;
-}
-
-.hint {
-  font-size: 12px;
-  color: #997b8d;
-  line-height: 1.6;
-}
-
-#loginPanel {
-  max-width: 430px;
-  margin: 60px auto;
-}
-
+.success{display:block!important;background:#e8f8ee;color:#287b4a}
+.error{display:block!important;background:#fff0f0;color:#bb4444}
 </style>
 </head>
 
@@ -168,103 +135,145 @@ button:disabled {
 <form id="loginForm">
 
 <label>Email Address</label>
-<input
-  type="email"
-  id="email"
-  value="annqilee24@gmail.com"
-  required
->
+<input type="email" id="email"
+value="annqilee24@gmail.com" required>
 
 <label>Password</label>
-<input
-  type="password"
-  id="password"
-  placeholder="Enter your password"
-  required
->
+<input type="password" id="password"
+placeholder="Enter your password" required>
 
-<button type="submit" id="loginBtn">
-  LOGIN
-</button>
+<button type="submit" id="loginBtn">LOGIN</button>
 
 </form>
-
 </div>
 
 <!-- DASHBOARD -->
 
 <div id="dashboard">
 
+<!-- PROFILE -->
+
 <div class="card">
 
-<h2>Profile Settings</h2>
+<h2>01 — Profile</h2>
 
 <label>Display Name</label>
-<input id="display_name" placeholder="Your display name">
+<input id="display_name" placeholder="Your name">
 
 <label>Subtitle</label>
 <input id="subtitle" placeholder="Your subtitle">
 
 <label>Description</label>
-<textarea id="description" placeholder="About yourself"></textarea>
+<textarea id="description"
+placeholder="Write something about yourself"></textarea>
 
 </div>
 
+<!-- AVATAR -->
+
 <div class="card">
 
-<h2>Profile Avatar</h2>
+<h2>02 — Profile Avatar</h2>
 
 <img id="avatarPreview" class="avatar" alt="Avatar preview">
 
-<label>Upload New Avatar</label>
-<input
-  type="file"
-  id="avatarFile"
-  accept="image/jpeg,image/png,image/webp"
->
+<label>Upload Avatar</label>
+<input type="file" id="avatarFile"
+accept="image/jpeg,image/png,image/webp">
+
+<p class="hint">JPG / PNG / WEBP only. Maximum 5MB.</p>
+
+<button type="button" id="uploadBtn">UPLOAD AVATAR</button>
+
+</div>
+
+<!-- SOCIAL -->
+
+<div class="card">
+
+<h2>03 — Social & Contact</h2>
 
 <p class="hint">
-JPG / PNG / WEBP only. Maximum size: 5MB.
+Each contact method has its own independent link.
+Leave empty if you do not want to display it.
 </p>
 
-<button type="button" id="uploadBtn">
-  UPLOAD AVATAR
-</button>
+<label>WhatsApp Link</label>
+<input id="whatsapp_url"
+placeholder="https://wa.me/60123456789">
+
+<label>Instagram Link</label>
+<input id="instagram_url"
+placeholder="https://instagram.com/username">
+
+<label>Telegram Link</label>
+<input id="telegram_url"
+placeholder="https://t.me/username">
 
 </div>
+
+<!-- BUSINESS -->
 
 <div class="card">
 
-<h2>Personal Link 01</h2>
+<h2>04 — Business</h2>
 
-<label>Link Title</label>
-<input id="link1_title" placeholder="Instagram">
+<p class="hint">
+Add your business names first. Links are optional and can be added later.
+</p>
 
-<label>Link URL</label>
-<input id="link1_url" placeholder="https://...">
+<div class="business-item">
+<h3>BUSINESS 01</h3>
+<label>Business Name</label>
+<input id="business_1_name" placeholder="Business name">
+<label>Business Link (Optional)</label>
+<input id="business_1_url" placeholder="https://...">
+</div>
+
+<div class="business-item">
+<h3>BUSINESS 02</h3>
+<label>Business Name</label>
+<input id="business_2_name" placeholder="Business name">
+<label>Business Link (Optional)</label>
+<input id="business_2_url" placeholder="https://...">
+</div>
+
+<div class="business-item">
+<h3>BUSINESS 03</h3>
+<label>Business Name</label>
+<input id="business_3_name" placeholder="Business name">
+<label>Business Link (Optional)</label>
+<input id="business_3_url" placeholder="https://...">
+</div>
+
+<div class="business-item">
+<h3>BUSINESS 04</h3>
+<label>Business Name</label>
+<input id="business_4_name" placeholder="Business name">
+<label>Business Link (Optional)</label>
+<input id="business_4_url" placeholder="https://...">
+</div>
+
+<div class="business-item">
+<h3>BUSINESS 05</h3>
+<label>Business Name</label>
+<input id="business_5_name" placeholder="Business name">
+<label>Business Link (Optional)</label>
+<input id="business_5_url" placeholder="https://...">
+</div>
 
 </div>
 
-<div class="card">
-
-<h2>Personal Link 02</h2>
-
-<label>Link Title</label>
-<input id="link2_title" placeholder="TikTok">
-
-<label>Link URL</label>
-<input id="link2_url" placeholder="https://...">
-
-</div>
+<!-- SAVE -->
 
 <div class="card">
 
 <button type="button" id="saveBtn">
-  SAVE ALL CHANGES
+SAVE ALL CHANGES
 </button>
 
 <button type="button" class="logout" id="logoutBtn">
-  LOG OUT
+LOG OUT
 </button>
 
 <div id="message"></div>
@@ -276,6 +285,8 @@ JPG / PNG / WEBP only. Maximum size: 5MB.
 
 <script>
 
+// SUPABASE CONFIG
+
 const SUPABASE_URL =
 "https://aedhectwxuglrvcvrdxn.supabase.co";
 
@@ -283,63 +294,54 @@ const SUPABASE_KEY =
 "sb_publishable_m23_3tf-X4RLAdBCvBwrig_pNnj6S80";
 
 const ADMIN_EMAIL = "annqilee24@gmail.com";
-
 const BUCKET = "anqii-avatars";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
-  }
+  SUPABASE_KEY
 );
 
 const $ = id => document.getElementById(id);
 
 let currentAvatar = "";
 
-function showMessage(message, type = "error") {
-  const box = $("message");
-  box.textContent = message;
-  box.className = type;
-  box.style.display = "block";
+function showMessage(message,type="error"){
+  const box=$("message");
+  box.textContent=message;
+  box.className=type;
+  box.style.display="block";
 }
 
-function clearMessage() {
-  $("message").style.display = "none";
-  $("message").textContent = "";
+function clearMessage(){
+  $("message").style.display="none";
 }
 
-function setLoading(button, loading, text) {
-  button.disabled = loading;
-  button.textContent = loading ? "PLEASE WAIT..." : text;
+function setLoading(button,loading,normalText){
+  button.disabled=loading;
+  button.textContent=loading?"PLEASE WAIT...":normalText;
 }
 
-function showDashboard() {
-  $("loginPanel").style.display = "none";
-  $("dashboard").style.display = "block";
+function showDashboard(){
+  $("loginPanel").style.display="none";
+  $("dashboard").style.display="block";
 }
 
-function showLogin() {
-  $("loginPanel").style.display = "block";
-  $("dashboard").style.display = "none";
+function showLogin(){
+  $("loginPanel").style.display="block";
+  $("dashboard").style.display="none";
 }
 
-async function checkAdmin(session) {
+async function checkAdmin(session){
 
-  if (!session || !session.user) {
+  if(!session || !session.user){
     showLogin();
     return false;
   }
 
-  if (
-    session.user.email.toLowerCase() !==
-    ADMIN_EMAIL.toLowerCase()
-  ) {
+  if(
+    (session.user.email||"").toLowerCase()
+    !==ADMIN_EMAIL.toLowerCase()
+  ){
     await db.auth.signOut();
     showLogin();
     alert("Unauthorized account.");
@@ -349,44 +351,58 @@ async function checkAdmin(session) {
   return true;
 }
 
+// FIELD LIST
+
+const fieldNames=[
+  "display_name",
+  "subtitle",
+  "description",
+  "whatsapp_url",
+  "instagram_url",
+  "telegram_url",
+  "business_1_name",
+  "business_1_url",
+  "business_2_name",
+  "business_2_url",
+  "business_3_name",
+  "business_3_url",
+  "business_4_name",
+  "business_4_url",
+  "business_5_name",
+  "business_5_url"
+];
+
 // LOGIN
 
-$("loginForm").addEventListener("submit", async function(e) {
+$("loginForm").addEventListener("submit",async function(e){
 
   e.preventDefault();
 
-  const button = $("loginBtn");
+  const button=$("loginBtn");
 
-  clearMessage();
+  setLoading(button,true,"LOGIN");
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
+  try{
 
-  setLoading(button, true, "LOGIN");
+    const {data,error}=await db.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
+    });
 
-  try {
+    if(error)throw error;
 
-    const { data, error } =
-      await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (error) throw error;
-
-    if (!(await checkAdmin(data.session))) return;
+    if(!(await checkAdmin(data.session)))return;
 
     showDashboard();
-
     await loadSettings();
 
-  } catch (error) {
+  }catch(error){
 
-    alert("Login failed: " + error.message);
+    alert("Login failed: "+error.message);
 
-  } finally {
+  }finally{
 
-    setLoading(button, false, "LOGIN");
+    setLoading(button,false,"LOGIN");
 
   }
 
@@ -394,195 +410,177 @@ $("loginForm").addEventListener("submit", async function(e) {
 
 // LOAD SETTINGS
 
-async function loadSettings() {
+async function loadSettings(){
 
   clearMessage();
 
-  try {
+  try{
 
-    const { data, error } = await db
+    const {data,error}=await db
       .from("card_settings")
       .select("*")
-      .eq("id", 1)
+      .eq("id",1)
       .single();
 
-    if (error) throw error;
+    if(error)throw error;
 
-    $("display_name").value = data.display_name || "";
-    $("subtitle").value = data.subtitle || "";
-    $("description").value = data.description || "";
+    fieldNames.forEach(field=>{
+      $(field).value=data[field]||"";
+    });
 
-    $("link1_title").value = data.link1_title || "";
-    $("link1_url").value = data.link1_url || "";
+    currentAvatar=data.avatar_url||"";
 
-    $("link2_title").value = data.link2_title || "";
-    $("link2_url").value = data.link2_url || "";
-
-    currentAvatar = data.avatar_url || "";
-
-    $("avatarPreview").src = currentAvatar ||
+    $("avatarPreview").src=currentAvatar||
       "https://placehold.co/200x200/f9e5ef/c66b99?text=AVATAR";
 
-    showMessage("Profile loaded successfully!", "success");
+    showMessage("Profile loaded successfully!","success");
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage("Failed to load settings: " + error.message);
+    showMessage("Failed to load settings: "+error.message);
 
   }
 
 }
 
-// AVATAR PREVIEW
+// IMAGE PREVIEW
 
-$("avatarFile").addEventListener("change", function() {
+$("avatarFile").addEventListener("change",function(){
 
-  const file = this.files[0];
+  const file=this.files[0];
 
-  if (!file) return;
+  if(!file)return;
 
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
     showMessage("Please select JPG, PNG or WEBP.");
-    this.value = "";
+    this.value="";
     return;
   }
 
-  if (file.size > 5 * 1024 * 1024) {
+  if(file.size>5*1024*1024){
     showMessage("Image must be smaller than 5MB.");
-    this.value = "";
+    this.value="";
     return;
   }
 
-  const previewURL = URL.createObjectURL(file);
+  $("avatarPreview").src=URL.createObjectURL(file);
 
-  $("avatarPreview").src = previewURL;
-
-  showMessage("Image selected. Click UPLOAD AVATAR to upload.", "success");
+  showMessage("Image selected. Click UPLOAD AVATAR.","success");
 
 });
 
 // UPLOAD AVATAR
 
-$("uploadBtn").addEventListener("click", async function() {
+$("uploadBtn").addEventListener("click",async function(){
 
-  const button = this;
-  const file = $("avatarFile").files[0];
+  const button=this;
+  const file=$("avatarFile").files[0];
 
   clearMessage();
 
-  if (!file) {
+  if(!file){
     showMessage("Please select an image first.");
     return;
   }
 
-  setLoading(button, true, "UPLOAD AVATAR");
+  setLoading(button,true,"UPLOAD AVATAR");
 
-  try {
+  try{
 
-    const { data: sessionData } = await db.auth.getSession();
+    const {data:sessionData}=await db.auth.getSession();
 
-    if (!(await checkAdmin(sessionData.session))) {
+    if(!(await checkAdmin(sessionData.session))){
       throw new Error("Please login again.");
     }
 
-    const extension = file.name.split(".").pop().toLowerCase();
+    const extension=file.name.split(".").pop().toLowerCase();
 
-    const filePath =
-      "avatars/" + crypto.randomUUID() + "." + extension;
+    const filePath="avatars/"+crypto.randomUUID()+"."+extension;
 
-    const { data, error } = await db.storage
+    const {data,error}=await db.storage
       .from(BUCKET)
-      .upload(filePath, file, {
-        cacheControl: "3600",
-        upsert: false,
-        contentType: file.type
+      .upload(filePath,file,{
+        cacheControl:"3600",
+        upsert:false,
+        contentType:file.type
       });
 
-    if (error) throw error;
+    if(error)throw error;
 
-    const { data: urlData } = db.storage
+    const {data:urlData}=db.storage
       .from(BUCKET)
       .getPublicUrl(data.path);
 
-    currentAvatar = urlData.publicUrl;
+    currentAvatar=urlData.publicUrl;
 
-    $("avatarPreview").src = currentAvatar;
-
-    $("avatarFile").value = "";
+    $("avatarPreview").src=currentAvatar;
+    $("avatarFile").value="";
 
     showMessage(
-      "Avatar uploaded successfully! Remember to SAVE ALL CHANGES.",
+      "Avatar uploaded! Remember to save all changes.",
       "success"
     );
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage("Upload failed: " + error.message);
+    showMessage("Upload failed: "+error.message);
 
-  } finally {
+  }finally{
 
-    setLoading(button, false, "UPLOAD AVATAR");
+    setLoading(button,false,"UPLOAD AVATAR");
 
   }
 
 });
 
-// SAVE SETTINGS
+// SAVE ALL
 
-$("saveBtn").addEventListener("click", async function() {
+$("saveBtn").addEventListener("click",async function(){
 
-  const button = this;
+  const button=this;
 
   clearMessage();
 
-  setLoading(button, true, "SAVE ALL CHANGES");
+  setLoading(button,true,"SAVE ALL CHANGES");
 
-  try {
+  try{
 
-    const { data: sessionData } = await db.auth.getSession();
+    const {data:sessionData}=await db.auth.getSession();
 
-    if (!(await checkAdmin(sessionData.session))) {
+    if(!(await checkAdmin(sessionData.session))){
       throw new Error("Please login again.");
     }
 
-    const updates = {
+    const updates={};
 
-      display_name: $("display_name").value.trim(),
+    fieldNames.forEach(field=>{
+      updates[field]=$(field).value.trim();
+    });
 
-      subtitle: $("subtitle").value.trim(),
+    updates.avatar_url=currentAvatar;
+    updates.updated_at=new Date().toISOString();
 
-      description: $("description").value.trim(),
-
-      avatar_url: currentAvatar,
-
-      link1_title: $("link1_title").value.trim(),
-
-      link1_url: $("link1_url").value.trim(),
-
-      link2_title: $("link2_title").value.trim(),
-
-      link2_url: $("link2_url").value.trim(),
-
-      updated_at: new Date().toISOString()
-
-    };
-
-    const { error } = await db
+    const {data,error}=await db
       .from("card_settings")
       .update(updates)
-      .eq("id", 1);
+      .eq("id",1)
+      .select("id");
 
-    if (error) throw error;
+    if(error)throw error;
 
-    showMessage("All changes saved successfully!", "success");
+    if(!data || data.length===0){
+      throw new Error("No settings row was updated. Check whether id = 1 exists.");
+    }
 
-  } catch (error) {
+    showMessage("All changes saved successfully!","success");
 
-    showMessage("Save failed: " + error.message);
+  }catch(error){
 
-  } finally {
+    showMessage("Save failed: "+error.message);
 
-    setLoading(button, false, "SAVE ALL CHANGES");
+  }finally{
+
+    setLoading(button,false,"SAVE ALL CHANGES");
 
   }
 
@@ -590,62 +588,54 @@ $("saveBtn").addEventListener("click", async function() {
 
 // LOGOUT
 
-$("logoutBtn").addEventListener("click", async function() {
+$("logoutBtn").addEventListener("click",async function(){
 
-  const button = this;
+  const button=this;
 
-  setLoading(button, true, "LOG OUT");
+  setLoading(button,true,"LOG OUT");
 
-  try {
+  try{
 
-    const { error } = await db.auth.signOut();
+    const {error}=await db.auth.signOut();
 
-    if (error) throw error;
+    if(error)throw error;
 
     showLogin();
-
-    $("password").value = "";
-
+    $("password").value="";
     clearMessage();
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage("Logout failed: " + error.message);
+    showMessage("Logout failed: "+error.message);
 
-  } finally {
+  }finally{
 
-    setLoading(button, false, "LOG OUT");
+    setLoading(button,false,"LOG OUT");
 
   }
 
 });
 
-// AUTO SESSION CHECK
+// AUTO LOGIN CHECK
 
-async function initialize() {
+async function initialize(){
 
-  try {
+  try{
 
-    const { data, error } = await db.auth.getSession();
+    const {data,error}=await db.auth.getSession();
 
-    if (error) throw error;
+    if(error)throw error;
 
-    if (await checkAdmin(data.session)) {
-
+    if(await checkAdmin(data.session)){
       showDashboard();
-
       await loadSettings();
-
-    } else {
-
+    }else{
       showLogin();
-
     }
 
-  } catch (error) {
+  }catch(error){
 
     showLogin();
-
     console.error(error);
 
   }
