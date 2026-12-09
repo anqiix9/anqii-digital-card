@@ -1,1 +1,158 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANQII | Digital Card</title>
+<meta name="theme-color" content="#fff4f6">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at 15% 15%, #f8dce8 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, #f5dce0 0, transparent 40%),
+    linear-gradient(135deg, #fffafb, #fff0f3, #fffafa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  color: #98717f;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 45px 28px 30px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px;
+  background: rgba(255,255,255,.48);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 15px 60px rgba(190,135,155,.12);
+  text-align: center;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  background: linear-gradient(135deg,#f6d5e0,#fff5f6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 38px;
+  box-shadow: 0 8px 25px rgba(190,135,155,.15);
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  letter-spacing: 7px;
+  font-weight: 500;
+  color: #a8798a;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #bd99a5;
+  margin-bottom: 12px;
+}
+
+.description {
+  font-size: 13px;
+  color: #b99ba5;
+  margin-bottom: 35px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  padding: 19px 21px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.8);
+  color: #9e7887;
+  font-size: 14px;
+  letter-spacing: 1px;
+  border: 1px solid #fff;
+  transition: .3s;
+  box-shadow: 0 5px 20px rgba(190,135,155,.07);
+}
+
+.link:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  box-shadow: 0 9px 25px rgba(190,135,155,.15);
+}
+
+.arrow {
+  font-size: 18px;
+  color: #c49aa9;
+}
+
+.footer {
+  margin-top: 38px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: #c4a4ae;
+  letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <div class="avatar">♡</div>
+
+  <h1>ANQII</h1>
+
+  <div class="subtitle">PERSONAL DIGITAL CARD</div>
+
+  <p class="description">
+    A little space about me ♡
+  </p>
+
+  <div class="links">
+
+    <a class="link" href="#" target="_blank">
+      <span>Social / Contact</span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="link" href="#" target="_blank">
+      <span>Business</span>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE ♡
+  </div>
+
+</main>
+
+</body>
+</html>
+
