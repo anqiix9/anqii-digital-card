@@ -4,146 +4,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANQII | Digital Card</title>
-<meta name="theme-color" content="#fff4f6">
+<meta name="theme-color" content="#fff5fa">
+<title>ANQII | Personal Card</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root {
+  --pink: #cc83a8;
+  --dark: #59404e;
+  --muted: #a88b9b;
+  --bg: #fff5fa;
+  --white: #ffffff;
+}
+
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
+  padding: 45px 16px;
   font-family: Arial, sans-serif;
+  color: var(--dark);
   background:
-    radial-gradient(circle at 15% 15%, #f8dce8 0, transparent 40%),
-    radial-gradient(circle at 85% 80%, #f5dce0 0, transparent 40%),
-    linear-gradient(135deg, #fffafb, #fff0f3, #fffafa);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 18px;
-  color: #98717f;
+    radial-gradient(circle at 10% 10%, #f9dfed, transparent 35%),
+    radial-gradient(circle at 90% 85%, #f8e5ef, transparent 35%),
+    #fff8fb;
 }
 
-.card {
-  width: 100%;
+.container {
   max-width: 410px;
-  padding: 45px 28px 30px;
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 30px;
-  background: rgba(255,255,255,.48);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 15px 60px rgba(190,135,155,.12);
+  margin: auto;
+}
+
+.profile {
   text-align: center;
+  padding: 30px 24px 25px;
+  background: rgba(255,255,255,.82);
+  border: 1px solid #f4e1eb;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px #d9a8c522;
 }
 
 .avatar {
-  width: 100px;
-  height: 100px;
+  width: 125px;
+  height: 125px;
   border-radius: 50%;
-  margin: 0 auto 22px;
-  background: linear-gradient(135deg,#f6d5e0,#fff5f6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 38px;
-  box-shadow: 0 8px 25px rgba(190,135,155,.15);
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 4px 20px #d9a8c555;
+  background: #f9e5ef;
 }
 
-h1 {
+.name {
+  margin: 22px 0 7px;
   font-family: Georgia, serif;
-  font-size: 39px;
-  letter-spacing: 7px;
-  font-weight: 500;
-  color: #a8798a;
-  margin-bottom: 12px;
+  font-size: 32px;
+  letter-spacing: 2px;
+  color: #bd7298;
+  overflow-wrap: anywhere;
 }
 
 .subtitle {
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: #bd99a5;
-  margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #987b8d;
+  text-transform: uppercase;
 }
 
 .description {
-  font-size: 13px;
-  color: #b99ba5;
-  margin-bottom: 35px;
+  margin: 18px auto 0;
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #917987;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.links {
+.section {
+  margin-top: 22px;
+  padding: 23px 20px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid #f4e1eb;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #d9a8c51a;
+}
+
+.section-title {
+  margin: 0 0 17px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #bd7298;
+}
+
+.social-list {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 11px;
 }
 
-.link {
+.social-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 13px;
+  padding: 14px 16px;
   text-decoration: none;
-  padding: 19px 21px;
-  border-radius: 17px;
-  background: rgba(255,255,255,.8);
-  color: #9e7887;
+  color: #715566;
+  background: #fff8fb;
+  border: 1px solid #f1dce7;
+  border-radius: 13px;
+  transition: .2s;
+}
+
+.social-link:hover {
+  background: #fcebf3;
+  transform: translateY(-2px);
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f8e6ef;
+  color: #bc7398;
+}
+
+.social-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-name {
   font-size: 14px;
-  letter-spacing: 1px;
-  border: 1px solid #fff;
-  transition: .3s;
-  box-shadow: 0 5px 20px rgba(190,135,155,.07);
+  font-weight: bold;
 }
 
-.link:hover {
-  transform: translateY(-3px);
-  background: #fff;
-  box-shadow: 0 9px 25px rgba(190,135,155,.15);
-}
-
-.arrow {
+.social-arrow {
+  margin-left: auto;
+  color: #c98eac;
   font-size: 18px;
-  color: #c49aa9;
+}
+
+.business-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.business-item {
+  padding: 15px;
+  border-radius: 13px;
+  background: #fff8fb;
+  border: 1px solid #f1dce7;
+  text-align: center;
+  color: #76576a;
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+a.business-item {
+  display: block;
+  text-decoration: none;
+  transition: .2s;
+}
+
+a.business-item:hover {
+  background: #fcebf3;
+  transform: translateY(-2px);
+}
+
+.business-item small {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #c28aa7;
+  font-weight: normal;
 }
 
 .footer {
-  margin-top: 38px;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  color: #c4a4ae;
+  text-align: center;
+  margin: 28px 0 5px;
+  font-size: 11px;
   letter-spacing: 2px;
+  color: #bd98ad;
 }
 
+.loading {
+  text-align: center;
+  padding: 70px 15px;
+  color: #b77d9d;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.error {
+  text-align: center;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+  color: #bb6689;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width:480px) {
+  body {
+    padding: 25px 14px;
+  }
+
+  .name {
+    font-size: 29px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<main class="card">
+<div class="container">
 
-  <div class="avatar">♡</div>
+<div id="loading" class="loading">
+  LOADING ANQII'S CARD ♡
+</div>
 
-  <h1>ANQII</h1>
+<div id="content" class="hidden">
 
-  <div class="subtitle">PERSONAL DIGITAL CARD</div>
+  <!-- PROFILE -->
 
-  <p class="description">
-    A little space about me ♡
-  </p>
+  <div class="profile">
 
-  <div class="links">
+    <img
+      id="avatar"
+      class="avatar"
+      alt="Profile Avatar"
+    >
 
-    <a class="link" href="#" target="_blank">
-      <span>Social / Contact</span>
-      <span class="arrow">↗</span>
-    </a>
+    <h1 id="displayName" class="name"></h1>
 
-    <a class="link" href="#" target="_blank">
-      <span>Business</span>
-      <span class="arrow">↗</span>
-    </a>
+    <div id="subtitle" class="subtitle"></div>
+
+    <p id="description" class="description"></p>
+
+  </div>
+
+  <!-- SOCIAL -->
+
+  <div id="socialSection" class="section hidden">
+
+    <h2 class="section-title">
+      SOCIAL & CONTACT
+    </h2>
+
+    <div id="socialList" class="social-list"></div>
+
+  </div>
+
+  <!-- BUSINESS -->
+
+  <div id="businessSection" class="section hidden">
+
+    <h2 class="section-title">
+      BUSINESS
+    </h2>
+
+    <div id="businessList" class="business-list"></div>
 
   </div>
 
@@ -151,8 +290,270 @@ h1 {
     MADE WITH LOVE ♡
   </div>
 
-</main>
+</div>
+
+<div id="errorBox" class="error hidden">
+  Unable to load profile information.
+  <br>
+  Please refresh the page later.
+</div>
+
+</div>
+
+<script>
+
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL =
+"https://aedhectwxuglrvcvrdxn.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_m23_3tf-X4RLAdBCvBwrig_pNnj6S80";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+
+// SOCIAL ICONS
+
+const icons = {
+
+  whatsapp: `
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.3-.7-1.5-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.4.2-.4c.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.8.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3z"/>
+  </svg>`,
+
+  instagram: `
+  <svg viewBox="0 0 24 24" fill="none"
+  stroke="currentColor" stroke-width="2">
+    <rect x="3" y="3" width="18" height="18" rx="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="18" cy="6" r="1" fill="currentColor"/>
+  </svg>`,
+
+  telegram: `
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M21.8 3.2 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4L18 6.7c.4-.4-.1-.6-.6-.3L6.2 13.4.9 11.7c-1.1-.3-1.1-1 .2-1.5L21 2.4c.9-.3 1.6.2.8.8z"/>
+  </svg>`
+
+};
+
+
+// URL VALIDATION
+
+function safeUrl(value) {
+
+  if (!value) return "";
+
+  try {
+
+    const url = new URL(value);
+
+    if (
+      url.protocol !== "https:" &&
+      url.protocol !== "http:"
+    ) return "";
+
+    return url.href;
+
+  } catch {
+
+    return "";
+
+  }
+
+}
+
+
+// CREATE SOCIAL ITEM
+
+function addSocial(name, type, url) {
+
+  if (!url) return;
+
+  const link = safeUrl(url);
+
+  if (!link) return;
+
+  const a = document.createElement("a");
+
+  a.className = "social-link";
+  a.href = link;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  const icon = document.createElement("span");
+
+  icon.className = "social-icon";
+  icon.innerHTML = icons[type];
+
+  const title = document.createElement("span");
+
+  title.className = "social-name";
+  title.textContent = name;
+
+  const arrow = document.createElement("span");
+
+  arrow.className = "social-arrow";
+  arrow.textContent = "↗";
+
+  a.append(icon, title, arrow);
+
+  $("socialList").appendChild(a);
+
+}
+
+
+// CREATE BUSINESS ITEM
+
+function addBusiness(name, url) {
+
+  if (!name || !name.trim()) return;
+
+  const link = safeUrl(url);
+
+  let item;
+
+  if (link) {
+
+    item = document.createElement("a");
+
+    item.href = link;
+    item.target = "_blank";
+    item.rel = "noopener noreferrer";
+
+    item.className = "business-item";
+
+    item.textContent = name;
+
+    const small = document.createElement("small");
+
+    small.textContent = "VISIT BUSINESS ↗";
+
+    item.appendChild(small);
+
+  } else {
+
+    item = document.createElement("div");
+
+    item.className = "business-item";
+
+    item.textContent = name;
+
+  }
+
+  $("businessList").appendChild(item);
+
+}
+
+
+// LOAD PROFILE
+
+async function loadProfile() {
+
+  try {
+
+    const { data, error } = await db
+      .from("card_settings")
+      .select("*")
+      .eq("id", 1)
+      .single();
+
+    if (error) throw error;
+
+    // PROFILE
+
+    $("displayName").textContent =
+      data.display_name || "ANQII";
+
+    $("subtitle").textContent =
+      data.subtitle || "";
+
+    $("description").textContent =
+      data.description || "";
+
+    $("description").style.display =
+      data.description ? "block" : "none";
+
+    $("subtitle").style.display =
+      data.subtitle ? "block" : "none";
+
+    $("avatar").src =
+      data.avatar_url ||
+      "https://placehold.co/200x200/f9e5ef/c66b99?text=ANQII";
+
+    // SOCIAL
+
+    addSocial(
+      "WhatsApp",
+      "whatsapp",
+      data.whatsapp_url
+    );
+
+    addSocial(
+      "Instagram",
+      "instagram",
+      data.instagram_url
+    );
+
+    addSocial(
+      "Telegram",
+      "telegram",
+      data.telegram_url
+    );
+
+    if ($("socialList").children.length > 0) {
+
+      $("socialSection").classList.remove("hidden");
+
+    }
+
+    // BUSINESS 01 - 05
+
+    for (let i = 1; i <= 5; i++) {
+
+      const name = data[`business_${i}_name`];
+
+      const url = data[`business_${i}_url`];
+
+      addBusiness(name, url);
+
+    }
+
+    if ($("businessList").children.length > 0) {
+
+      $("businessSection").classList.remove("hidden");
+
+    }
+
+    // SHOW PAGE
+
+    $("loading").classList.add("hidden");
+
+    $("content").classList.remove("hidden");
+
+  } catch (error) {
+
+    console.error("Profile loading error:", error);
+
+    $("loading").classList.add("hidden");
+
+    $("errorBox").classList.remove("hidden");
+
+  }
+
+}
+
+
+// START
+
+loadProfile();
+
+</script>
 
 </body>
 </html>
-
