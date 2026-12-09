@@ -155,7 +155,74 @@ function hide(id){
  document.getElementById(id).classList.add('hidden');
 }
 
-async function login(){
+
+async function uploadAvatar(event){
+ const file = event.target.files[0];
+ const status = document.getElementById('uploadStatus');
+
+ if(!file){
+  status.textContent = 'No image selected.';
+  return;
+ }
+
+ status.textContent =
+  'Selected: ' + file.name + ' (' + file.type + ')';
+
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+  status.textContent =
+   'Unsupported format: ' + (file.type || 'Unknown');
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+  status.textContent = 'Image must be smaller than 5MB.';
+  return;
+ }
+
+ try{
+  status.textContent = 'Checking login...';
+
+  const {data:{user},error:userError} =
+   await db.auth.getUser();
+
+  if(userError) throw userError;
+  if(!user) throw new Error('Please login again.');
+
+  const extension = {
+   'image/jpeg':'jpg',
+   'image/png':'png',
+   'image/webp':'webp'
+  }[file.type];
+
+  const filePath = 'avatar-' + Date.now() + '.' + extension;
+
+  status.textContent = 'Uploading image...';
+
+  const {error} = await db.storage
+   .from('anqii-avatars')
+   .upload(filePath,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(error) throw error;
+
+  const {data} = db.storage
+   .from('anqii-avatars')
+   .getPublicUrl(filePath);
+
+  currentAvatar = data.publicUrl;
+
+  document.getElementById('avatarPreview').src =
+   currentAvatar;
+
+  status.textContent =
+   'Upload successful! Remember to save changes ♡';
+
+ }catch(error){
+  status.textContent = 'Upload failed: ' + error.message;
+ }
+}
  const password = document.getElementById('password').value;
  const status = document.getElementById('loginStatus');
  const btn = document.getElementById('loginBtn');
